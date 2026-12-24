@@ -234,7 +234,7 @@ A repository is a project folder whose history is tracked by Git.
    - <img src="images/new-repo.png" alt="New repository option in the + menu on GitHub" width="395" align="right"> **Repository name:** give a name like `my-repo`.
    - **Description:** optional. One sentence is enough.
    - **Visibility:** choose **Private** if only you and people you invite should see it, or **Public** if anyone can see it. You can change this later.
-   - **Add README:** turn it on. The repository then starts with a file like what you read right now.
+   - **Add README:** turn it on. The repository then starts with a file like the one you are reading now.
    - **.gitignore, license and hash algorithm:** keep the defaults. We don't need them for this guide.
 3. Select **Create repository**.
 
@@ -341,7 +341,7 @@ git push -u origin main
 
 `origin` is the usual name for the connection to GitHub. `-u` remembers it, so next time `git push` is enough.
 
-### 3.6 - Pull command
+### 3.6 - Pull from GitHub
 
 `git push` sends your commits to GitHub. `git pull` does the opposite: it brings new commits from GitHub to your computer.
 
