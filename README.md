@@ -47,7 +47,7 @@ Not selected by default:
 
 Git opens this editor when it needs text from you, for example a commit message.
 
-- **Our choice:** **Visual Studio Code**, because we use it throughout this guide.
+- **Our choice:** **Visual Studio Code**, because it is beginner-friendly. Install it before Git if you don't have it.
 - **Vim:** choose it only if you know how to use Vim. Its keyboard commands are hard for beginners.
 - **Notepad, Notepad++, Nano and others:** choose the one you are already comfortable with.
 
@@ -119,7 +119,9 @@ In this section, we will check that Git is ready and configure its settings.
 
 ### 2.1 - Check the Installation
 
-Open a new terminal and run this command. 
+In this guide, we use **PowerShell** as the terminal. (Not Command Prompt)
+
+Open a new PowerShell window and run this command:
 
 ```
 git --version
@@ -184,3 +186,167 @@ git config user.email
 6. Turn on **Block command line pushes that expose my email** as extra protection. If your latest commit contains your private email, GitHub stops the push and warns you.
 
 > **Important:** Turning on the GitHub setting is not enough. Git on your computer keeps using the old address until you complete step 4. Commits you have already made also keep the old address.
+
+## /// - 3 - Repository
+
+In this section, we will create a repository on GitHub, clone it to our computer, make a change, commit it and push it back.
+
+Git and GitHub are not the same thing:
+
+- **Git** is the program on your computer. It tracks the changes in your files.
+- **GitHub** is a website that stores repositories online.
+
+For a project to appear on GitHub, there must be a repository for it there. Git cannot create that one for you, so we do the first step on the GitHub website. After that, we use Git commands in the terminal.
+
+| Part | Step | Where |
+| --- | --- | --- |
+| 3.1 | Create a repository | GitHub website |
+| 3.2 | Clone it | Terminal |
+| 3.3 | Make a change and commit it | Terminal |
+| 3.4 | Push it | Terminal |
+
+### 3.1 - Create a Repository on GitHub
+
+A repository is a project folder whose history is tracked by Git.
+
+1. On GitHub, select **+ > New repository** in the upper-right corner.
+2. Fill in the form:
+   - <img src="images/new-repo.png" alt="New repository option in the + menu on GitHub" width="395" align="right"> **Repository name:** give a name like `my-repo`.
+   - **Description:** optional. One sentence is enough.
+   - **Visibility:** choose **Private** if only you and people you invite should see it, or **Public** if anyone can see it. You can change this later.
+   - **Add README:** turn it on. The repository then starts with a file like what you read right now.
+   - **.gitignore, license and hash algorithm:** keep the defaults. We don't need them for this guide.
+3. Select **Create repository**.
+
+### 3.2 - Clone the Repository
+
+Cloning downloads the repository, including its history, and keeps it connected to GitHub.
+
+1. On the repository page, select **Code**, choose **HTTPS** and copy the address.
+2. Open a terminal and go to the folder where you want to keep your projects. For example:
+
+```
+cd $HOME\Documents
+```
+
+3. Clone the repository. Replace the address with your own:
+
+```
+git clone https://github.com/username/my-repo.git
+```
+
+The first time, a GitHub sign-in window may open. Choose to sign in with your browser and approve it. Git remembers you after that.
+
+4. The repository is now in a new folder, inside the folder you chose. Go into it before you continue:
+
+```
+cd my-repo
+```
+
+> **Note:** If you did not use `--global` in section 2.2, set your name and email before your first commit.
+
+### 3.3 - Make a Change and Commit It
+
+A commit is a saved point in the history of your project. It stays on your computer until you push it.
+
+1. Open the README file, add a line and save it:
+
+```
+notepad README.md
+```
+
+2. See what has changed:
+
+```
+git status
+```
+
+`README.md` should appear as **modified**.
+
+3. Choose the changes to include in the commit. This is called staging:
+
+```
+git add README.md
+```
+
+To stage all changes in the current folder, use `git add .` instead. Check the list with `git status` first, so that you don't add passwords or other private files by mistake.
+
+4. Create the commit with a short message that explains the change:
+
+```
+git commit -m "Update README"
+```
+
+### 3.4 - Push to GitHub
+
+Pushing sends your commits to GitHub:
+
+```
+git push
+```
+
+Refresh the repository page on GitHub. You should see your change and your commit message.
+
+The next time you change something, repeat only sections 3.3 and 3.4.
+
+### 3.5 - If You Already Have a Project Folder
+
+If your project is already on your computer, you can connect that folder to GitHub instead of cloning.
+
+1. Create a repository on GitHub as in section 3.1, but leave **Add README** turned off. The repository must be empty, otherwise the push below will be rejected.
+2. Open a terminal, go to your project folder and turn it into a Git repository. Replace the path with your own:
+
+```
+cd "D:\Projects\my-repo"
+git init
+```
+
+> **Note:** If you did not use `--global` in section 2.2, set your name and email for this repository now.
+
+3. Check which files will be added, then create the first commit:
+
+```
+git status
+git add .
+git commit -m "First commit"
+```
+
+4. Name the branch `main`, connect the folder to GitHub and push. Replace the address with your own:
+
+```
+git branch -M main
+git remote add origin https://github.com/username/my-repo.git
+git push -u origin main
+```
+
+`origin` is the usual name for the connection to GitHub. `-u` remembers it, so next time `git push` is enough.
+
+### 3.6 - Alternative: Visual Studio Code
+
+Visual Studio Code uses the same Git in the background, so you can do the same steps with buttons:
+
+| Terminal | Visual Studio Code |
+| --- | --- |
+| `git clone` | Press `Ctrl+Shift+P` and run **Git: Clone** |
+| `git status` | Open **Source Control** with `Ctrl+Shift+G` |
+| `git add` | Select **+** next to a file |
+| `git commit` | Write a message and select **Commit** |
+| `git push` | Select **Sync Changes**. It also gets new commits from GitHub |
+
+### 3.7 - Pull command
+
+`git push` sends your commits to GitHub. `git pull` does the opposite: it brings new commits from GitHub to your computer.
+
+```
+git pull
+```
+
+You need it when the repository on GitHub has changes that your computer doesn't have. For example:
+
+- you edited a file on the GitHub website,
+- you pushed from another computer,
+- someone else pushed to the same repository.
+
+If you work on one computer and never edit on the website, there is usually nothing to pull. Otherwise, run `git pull` before you start working. If an editor opens with a merge message, save the file and close it.
+
+# END
