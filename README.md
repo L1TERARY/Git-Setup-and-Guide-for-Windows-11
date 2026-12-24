@@ -45,6 +45,8 @@ Not selected by default:
 
 #### 1.2.2 Default Editor
 
+![Default editor screen in the Git installer](images/1-2-2.png)
+
 Git opens this editor when it needs text from you, for example a commit message.
 
 - **Our choice:** **Visual Studio Code**, because it is beginner-friendly. Install it before Git if you don't have it.
@@ -53,12 +55,16 @@ Git opens this editor when it needs text from you, for example a commit message.
 
 #### 1.2.3 Initial Branch
 
+![Initial branch name screen in the Git installer](images/1-2-3.png)
+
 This is the name of the first branch in repositories you create with `git init`.
 
 - **Our choice:** **Override the default branch name** with `main`, because GitHub uses the same name.
 - **Let Git decide:** the name then depends on Git's own default. Choose it only if you don't need a specific name.
 
 #### 1.2.4 PATH Environment
+
+![PATH environment screen in the Git installer](images/1-2-4.png)
 
 This decides where you can use the `git` command.
 
@@ -68,6 +74,8 @@ This decides where you can use the `git` command.
 
 #### 1.2.5 SSH Executable
 
+![SSH executable screen in the Git installer](images/1-2-5.png)
+
 SSH is one way to connect to GitHub. This guide uses HTTPS, so this setting does not affect our steps.
 
 - **Our choice:** **Use bundled OpenSSH**, because it works without extra setup.
@@ -75,12 +83,16 @@ SSH is one way to connect to GitHub. This guide uses HTTPS, so this setting does
 
 #### 1.2.6 HTTPS Transport Backend
 
+![HTTPS transport backend screen in the Git installer](images/1-2-6.png)
+
 This decides which certificates Git trusts when it connects to a server.
 
 - **Our choice:** **Use the native Windows Secure Channel library**. It uses the certificates Windows already trusts, including those added by a company or school.
 - **Use the OpenSSL library:** it uses a separate certificate list that comes with Git. Choose it if your organization or tools require it.
 
 #### 1.2.7 Line Ending Conversions
+
+![Line ending conversions screen in the Git installer](images/1-2-7.png)
 
 Windows and Linux/macOS mark the end of a line differently: Windows uses CRLF, the others use LF.
 
@@ -90,23 +102,31 @@ Windows and Linux/macOS mark the end of a line differently: Windows uses CRLF, t
 
 #### 1.2.8 Terminal Emulator
 
+![Terminal emulator screen in the Git installer](images/1-2-8.png)
+
 - **Our choice:** **Use MinTTY**. Its window is easy to resize and it displays Unicode text well.
 - **Use Windows' default console window:** choose it if you often run interactive Windows programs, such as Python or Node.js, inside Git Bash.
 
 #### 1.2.9 Default Behavior of `git pull`
 
+![Default behavior of git pull screen in the Git installer](images/1-2-9.png)
+
 This decides what happens when both you and GitHub have new commits.
 
 - **Our choice:** **Merge**. It combines both sides and does not rewrite your commits.
 - **Rebase:** places your commits on top of the latest ones for a straight history. Choose it if your team works this way.
-- **Only ever fast-forward:** stops if the histories have split, so you can decide what to do. Choose it if you want full control.
+- **Fast-forward only:** stops if the histories have split, so you can decide what to do. Choose it if you want full control.
 
 #### 1.2.10 Credential Helper
+
+![Credential helper screen in the Git installer](images/1-2-10.png)
 
 - **Our choice:** **Git Credential Manager**. It lets you sign in to GitHub through the browser and remembers you.
 - **None:** choose it only if you use SSH or another credential tool. Otherwise, Git asks you to sign in again and again.
 
 #### 1.2.11 Extra Options
+
+![Extra options screen in the Git installer](images/1-2-11.png)
 
 - **Enable file system caching:** keep it on. It makes Git faster.
 - **Enable symbolic links:** keep the default. Turn it on only if a project uses symbolic links and your Windows account is allowed to create them.
@@ -321,19 +341,7 @@ git push -u origin main
 
 `origin` is the usual name for the connection to GitHub. `-u` remembers it, so next time `git push` is enough.
 
-### 3.6 - Alternative: Visual Studio Code
-
-Visual Studio Code uses the same Git in the background, so you can do the same steps with buttons:
-
-| Terminal | Visual Studio Code |
-| --- | --- |
-| `git clone` | Press `Ctrl+Shift+P` and run **Git: Clone** |
-| `git status` | Open **Source Control** with `Ctrl+Shift+G` |
-| `git add` | Select **+** next to a file |
-| `git commit` | Write a message and select **Commit** |
-| `git push` | Select **Sync Changes**. It also gets new commits from GitHub |
-
-### 3.7 - Pull command
+### 3.6 - Pull command
 
 `git push` sends your commits to GitHub. `git pull` does the opposite: it brings new commits from GitHub to your computer.
 
@@ -348,5 +356,18 @@ You need it when the repository on GitHub has changes that your computer doesn't
 - someone else pushed to the same repository.
 
 If you work on one computer and never edit on the website, there is usually nothing to pull. Otherwise, run `git pull` before you start working. If an editor opens with a merge message, save the file and close it.
+
+### 3.7 - Alternative: Visual Studio Code
+
+Visual Studio Code uses the same Git in the background, so you can do the same steps with buttons:
+
+| Terminal | Visual Studio Code |
+| --- | --- |
+| `git clone` | Press `Ctrl+Shift+P` and run **Git: Clone** |
+| `git status` | Open **Source Control** with `Ctrl+Shift+G` |
+| `git add` | Select **+** next to a file |
+| `git commit` | Write a message and select **Commit** |
+| `git push` | Select **Sync Changes**. It also gets new commits from GitHub |
+| `git pull` | Open the **...** menu in **Source Control** and select **Pull** |
 
 # END
